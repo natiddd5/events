@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:latest
+    ports:
+        - "5432:5432"
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: password
+  adminer:
+    image: adminer
+    ports:
+      - 8080:8080
+    restart: always
+
+  keyCloak:
+    image: quay.io/keycloak/keycloak:latest
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    command:
+        - start-dev
+        - --db=dev-file
+    ports:
+      - "9090:8080"
+    restart: always
+volumes:
+  keycloak_data:
+    driver: local
